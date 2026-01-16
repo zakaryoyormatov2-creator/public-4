@@ -1,0 +1,509 @@
+* {
+    margin: 0;
+}
+
+.Yormatovs-Library {
+    $bc: yellow, transparent, yellowgreen, lightgreen, green, darkgreen, darkblue, blue, lightblue, orange, red, black, white, gray, brown, cyan, lightgray, pink, none;
+    $displays: block, inline, inline-block, flex, grid, none;
+    $txt-al: (
+        st: start,
+        cen: center,
+        end: end
+    );
+$posit: static, absolute, fixed, sticky, relative;
+
+$backg: (
+    dark-green-47: rgba(3, 47, 3, 0.882),
+    lit-gray-f7: #fbfaf7
+);
+
+$jus-align: (
+    st: start,
+    cen: center,
+    end: end,
+    sb: space-between,
+    sa: space-around,
+    se: space-evenly
+);
+
+$f-wrap: (
+    wr: wrap,
+    nowr: nowrap
+);
+
+@each $name, $i in $f-wrap{
+    .f-wr-#{$name}{
+        flex-wrap: $i;
+    }
+}
+
+$txt-dec: (
+    und-l: underline,
+    ev-l: overline,
+    li-thr: line-through,
+    no: none
+);
+$flex-direct: (
+    col: column,
+    col-rev: column-reverse,
+    row: row,
+    row-rev: row-reverse
+);
+$grt: (
+    col: column,
+    col-rev: column-reverse,
+    row: row,
+    row-rev: row-reverse
+);
+$ff: (
+    ff1: "'Courier New', Courier, monospace",
+    ff2: "'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif",
+    ff3: "'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif",
+    ff4: "'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif",
+    ff5: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+    ff6: "'Times New Roman', Times, serif",
+    ff7: "'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif",
+    ff8: "Arial, Helvetica, sans-serif",
+    ff9: "Cambria, Cochin, Georgia, Times, 'Times New Roman', serif",
+    ff10: "Georgia, 'Times New Roman', Times, serif"
+);
+
+@each $name, $i in $ff{
+    .#{$name}{
+        font-family: $i;
+    }
+}
+
+
+@keyframes spin{
+    0%{
+        transform: rotate(0deg);
+    }
+    50%{
+        transform: rotate(180deg);
+    }
+    100%{
+        transform: rotate(0deg);
+    }
+}
+
+@each $name, $i in $flex-direct {
+    .flex-dir-#{$name} {
+        flex-direction: $i;
+    }
+}
+
+@each $name, $i in $txt-dec {
+    .txt-dec-#{$name} {
+        text-decoration: $i;
+    }
+}
+
+.back-im-h5{
+    background-image: url(./main-pic-bg.png);
+    background-position: 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: 100%;
+}
+
+.back-im-h51{
+    background-image: url(./Rectangle21.png);
+    background-position: 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: 100%;
+}
+
+.back-im-h52{
+    background-image: url(./Photo1.png);
+    background-position: 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: 100%;
+}
+
+.back-im-h53{
+    background-image: url(./Frame\ 201.png);
+    background-position: 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: 100%;
+}
+
+.back-im-h54{
+    background-image: url(./Frame\ 202.png);
+    background-position: 100%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: 100%;
+}
+
+@each $i in $bc {
+    .back-#{$i} {
+        background-color: $i;
+    }
+
+    .col-#{$i} {
+        color: $i;
+    }
+
+    .bor-col-#{$i} {
+        border-color: $i;
+    }
+}
+
+@each $i in $displays {
+    .#{$i} {
+        display: $i;
+    }
+}
+
+@each $name, $i in $jus-align {
+    .al-it-#{$name} {
+        align-items: $i;
+    }
+
+    .al-cont-#{$name} {
+        align-content: $i;
+    }
+
+    .al-self-#{$name} {
+        align-self: $i;
+    }
+
+    .jus-self-#{$name} {
+        justify-self: $i;
+    }
+
+    .jus-it-#{$name} {
+        justify-items: $i;
+    }
+
+    .jus-cont-#{$name} {
+        justify-content: $i;
+    }
+}
+
+@each $i in $posit {
+    posit-#{$i} {
+        position: $i;
+    }
+}
+
+@each $name, $i in $txt-al {
+    .txt-al-#{$name} {
+        text-align: $i;
+    }
+}
+
+.pos-absr{
+    position: relative;
+    right: 200px;
+}
+.pos-absl{
+    position: relative;
+    left: 100px;
+}
+.pos-absl1{
+    position: relative;
+    right: 500px;
+    bottom: 200px;
+}
+.outl{
+    outline: none;
+}
+.back-f0e{
+    background-color: #f0e7d9;
+}
+
+@for $i from 1 to 1001 {
+    .ri-#{$i}{
+        right: #{$i}px;
+    }
+    .le-#{$i}{
+        left: #{$i}px;
+    }
+    .top-#{$i}{
+        top: #{$i}px;
+    }
+    .bot-#{$i}{
+        bottom: #{$i}px;
+    }
+    .bor-wid-#{$i} {
+        border-width: #{$i}px;
+    }
+
+    .br-#{$i} {
+        border-radius: #{$i}px;
+    }
+
+    .br-f-#{$i} {
+        border-radius: #{$i*1%};
+    }
+
+    .fs-#{$i} {
+        font-size: #{$i}px;
+    }
+
+    .gap-#{$i} {
+        gap: #{$i}px;
+    }
+
+    .width-#{$i} {
+        width: #{$i}px;
+    }
+
+    .height-#{$i} {
+        height: #{$i}px;
+    }
+
+    .pd-#{$i} {
+        padding: #{$i}px;
+    }
+
+    .pdt-#{$i} {
+        padding-top: #{$i}px;
+    }
+
+    .pdb-#{$i} {
+        padding-bottom: #{$i}px;
+    }
+
+    .pdl-#{$i} {
+        padding-left: #{$i}px;
+    }
+
+    .pdr-#{$i} {
+        padding-right: #{$i}px;
+    }
+    
+    .py-#{$i} {
+        padding-top: #{$i}px;
+        padding-bottom: #{$i}px;
+    }
+
+    .px-#{$i} {
+        padding-left: #{$i}px;
+        padding-right: #{$i}px;
+    }
+
+    .marg-#{$i} {
+        margin: #{$i}px;
+    }
+
+    .mt-#{$i} {
+        margin-top: #{$i}px;
+    }
+
+    .mb-#{$i} {
+        margin-bottom: #{$i}px;
+    }
+
+    .ml-#{$i} {
+        margin-left: #{$i}px;
+    }
+
+    .mr-#{$i} {
+        margin-right: #{$i}px;
+    }
+
+    .width-f-#{$i} {
+        width: #{$i*1%};
+    }
+
+    .height-f-#{$i} {
+        height: #{$i*1%};
+    }
+
+    .marg-f-#{$i} {
+        margin: #{$i*1%};
+    }
+
+    .mt-f-#{$i} {
+        margin-top: #{$i*1%};
+    }
+
+    .mb-f-#{$i} {
+        margin-bottom: #{$i*1%};
+    }
+
+    .ml-f-#{$i} {
+        margin-left: #{$i*1%};
+    }
+
+    .mr-f-#{$i} {
+        margin-right: #{$i*1%};
+    }
+}
+
+@for $i from -20 to 20 {
+    .z-#{$i}{
+        z-index: $i;
+    }
+}
+
+@for $i from 1 to 13 {
+    .grid-col-#{$i} {
+        grid-template-columns: repeat(#{$i}, 1fr)
+    }
+
+    .grid-row-#{$i} {
+        grid-template-rows: repeat(#{$i}, 1fr);
+    }
+}
+
+@for $i from 1 to 30 {
+    .col-start-#{$i} {
+        grid-column-start: $i;
+    }
+
+    .row-start-#{$i} {
+        grid-row-start: $i;
+    }
+
+    .col-end-#{$i} {
+        grid-column-end: $i;
+    }
+
+    .row-end-#{$i} {
+        grid-row-end: $i;
+    }
+
+    .f-gr-#{$i} {
+        flex-grow: $i;
+    }
+}
+
+@for $i from 1 to 101 {
+    .anim-duration-s-#{$i} {
+        animation-duration: #{$i}s;
+    }
+
+    .anim-delay-s-#{$i} {
+        animation-delay: #{$i}s;
+    }
+
+    .anim-duration-ms-#{$i} {
+        animation-duration: #{$i}ms;
+    }
+
+    .anim-delay-ms-#{$i} {
+        animation-delay: #{$i}ms;
+    }
+
+    background-size: #{$i*1%};
+
+    .my-#{$i} {
+        margin-top: #{$i}px;
+        margin-bottom: #{$i}px;
+    }
+
+    .mx-#{$i} {
+        margin-left: #{$i}px;
+        margin-right: #{$i}px;
+    }
+
+}
+
+@each $name, $i in $backg {
+    .back-#{$name} {
+        background-color: $i;
+    }
+
+    .col-#{$name} {
+        color: $i;
+    }
+}
+
+
+
+.bg-101 {
+    background-color: #101c26;
+}
+
+.col-101 {
+    color: #101c26;
+}
+
+.bord-sol {
+    border-style: solid;
+}
+
+.bg-714 {
+    background-color: #f3ee5863;
+}
+
+.bxsh {
+    box-shadow: 0px 0px 7px 4px lightgray;
+}
+
+.bxsh1 {
+    box-shadow: 7px 7px 10px lightgray;
+}
+
+.grt {
+    grid-template-columns: repeat(3, 32%);
+    grid-template-rows: repeat(3, auto);
+}
+.grt1 {
+    grid-template-columns: repeat(4, 24%);
+    grid-template-rows: 50px
+}
+.grt11 {
+    grid-template-columns: repeat(4, 20%);
+    grid-template-rows: 50px
+}
+.grt3{
+    grid-template-columns: repeat(2, 48%);
+    grid-template-rows: repeat(3, auto);
+}
+.grt2{
+    grid-template-columns: repeat(6, 15%);
+    grid-template-rows: repeat(2, auto)
+}
+
+.grc-1{
+    grid-area: 1/1/2/2;
+}
+
+.grc0{
+    grid-row: 1/2;
+    grid-column: 2/3;
+}
+
+.grc{
+    grid-row: 1/3;
+    grid-column: 3/5;
+}
+
+.grc1{
+    grid-row: 1/2;
+    grid-column: 5/7;
+}
+
+.grc2{
+    grid-row: 2/3;
+    grid-column: 1/3;
+}
+
+.col-714 {
+    color: #f3ee58bb;
+}
+
+.backgrad{
+    background: linear-gradient(90deg, darkblue, blue, rgb(0, 64, 255), white, rgb(50, 205, 66), green, darkgreen);
+}
+
+.bordern {
+    border: none;
+}
+
+.mj {
+    margin: auto;
+}
+
+.bort{
+    border-top: 1px solid lightgray;
+}
+}
